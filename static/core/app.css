@@ -3980,3 +3980,39 @@ canvas{
     }
 
 }
+
+/* === Jane Cosmetics searchable dropdowns 2026 BEGIN === */
+/* Global searchable dropdowns — extends the existing Jane Cosmetics style. */
+.mfp-select.open { z-index: 140; }
+.mfp-select-menu {
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: min(365px, 55vh);
+  padding: 5px;
+  min-width: min(100%, 220px);
+}
+.mfp-select.open .mfp-select-menu { display: flex; }
+.mfp-select.mfp-drop-up .mfp-select-menu { top: auto; bottom: calc(100% + 5px); }
+.mfp-select-search-wrap { padding: 5px; flex: 0 0 auto; border-bottom: 1px solid var(--line); }
+.mfp-select-search {
+  width: 100%; min-width: 0; height: 35px;
+  padding: 0 12px; border: 1px solid var(--line-strong);
+  border-radius: 7px; background: #fff; color: var(--text);
+  font: inherit; font-size: 12px; outline: none;
+}
+.mfp-select-search:focus { border-color: #987383; box-shadow: 0 0 0 3px rgba(116,81,95,.07); }
+.mfp-select-results { overflow-y: auto; min-height: 0; max-height: 270px; overscroll-behavior: contain; flex: 1 1 auto; }
+.mfp-select-footer { padding: 7px 10px 4px; font-size: 10px; color: var(--muted); border-top: 1px solid var(--line); }
+.mfp-select-empty { padding: 14px 10px; color: var(--muted); font-size: 11px; }
+.mfp-select-option { line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
+.mfp-select-option.is-highlighted { background: var(--brand-soft); color: #74515f; }
+.mfp-select-button { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mfp-select-button.is-placeholder { color: var(--muted); }
+.mfp-select-button[aria-invalid="true"] { border-color: #cc5555; }
+@media (max-width: 600px) {
+  .mfp-select-menu { max-height: min(340px, 49vh); }
+  .mfp-select-results { max-height: 245px; }
+  .mfp-select-search { font-size: 16px; }
+}
+/* === Jane Cosmetics searchable dropdowns 2026 END === */
