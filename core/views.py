@@ -1051,7 +1051,7 @@ def category_delete(request, pk):
 # Customers / debts
 # -----------------------------------------------------------------------------
 
-@admin_required
+@login_required
 def debts(request):
     q=request.GET.get('q','').strip()
     show=request.GET.get('show','debtors')
@@ -1100,7 +1100,7 @@ def debts(request):
     })
 
 
-@admin_required
+@login_required
 def customer_detail(request,pk):
     customer=get_object_or_404(Customer,pk=pk)
 
@@ -1161,7 +1161,7 @@ def customer_detail(request,pk):
     })
 
 
-@admin_required
+@login_required
 def customer_edit(request,pk):
     customer=get_object_or_404(Customer,pk=pk)
     form=CustomerForm(request.POST or None,instance=customer)
@@ -1176,7 +1176,7 @@ def customer_edit(request,pk):
     })
 
 
-@admin_required
+@login_required
 @require_POST
 def customer_toggle(request,pk):
     customer=get_object_or_404(Customer,pk=pk)
@@ -1186,7 +1186,7 @@ def customer_toggle(request,pk):
     return redirect('customer_detail',pk=pk)
 
 
-@admin_required
+@login_required
 @require_POST
 def customer_payment_create(request,pk):
     customer=get_object_or_404(Customer,pk=pk)
@@ -1205,7 +1205,7 @@ def customer_payment_create(request,pk):
     return redirect('customer_detail',pk=pk)
 
 
-@admin_required
+@login_required
 @require_POST
 def customer_payment_void(request,pk):
     payment=get_object_or_404(CustomerPayment,pk=pk)

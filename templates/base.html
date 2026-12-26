@@ -61,11 +61,11 @@
               <a href="{% url 'end_day' %}" class="nav-subitem {% if request.resolver_match.url_name == 'end_day' or request.resolver_match.url_name == 'cash_closing_amend' %}active{% endif %}">
                 <span class="nav-child-dot"></span><span>End Day</span>
               </a>
-              {% if request.user.profile.role == 'admin' or request.user.is_superuser %}
+              
               <a href="{% url 'debts' %}" class="nav-subitem {% if 'debt' in request.resolver_match.url_name or 'customer' in request.resolver_match.url_name %}active{% endif %}">
                 <span class="nav-child-dot"></span><span>Debts &amp; Customers</span>
               </a>
-              {% endif %}
+              
             </div>
           </div>
         </div>
